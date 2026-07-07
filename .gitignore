@@ -1,0 +1,47 @@
+# --- Private research preservation (never distributed) ---
+archive/
+
+# --- Data & model artifacts (must never be committed) ---
+*.nii
+*.nii.gz
+*.nrrd
+*.dcm
+*.png
+*.jpg
+*.jpeg
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+data/
+datasets/
+runs/
+checkpoints/
+wandb/
+
+# --- Local config / secrets ---
+.env
+*.local.yaml
+secrets*.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS/editor ---
+.DS_Store
+.idea/
+.vscode/
