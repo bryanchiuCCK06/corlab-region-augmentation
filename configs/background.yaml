@@ -1,0 +1,27 @@
+# D_background — intensity noise restricted to the background (complement of the ROI).
+# Same GT-independent ROI rule as the foreground arm.
+name: D_background
+seed: 0
+region_mode: background
+
+intensity:
+  enabled: true
+  sigma: 25.0
+  match_energy: false
+  dilation_px: 5
+spatial:
+  enabled: true
+  max_rotation_deg: 15.0
+  max_translate_frac: 0.06
+  scale_range: [0.9, 1.1]
+  p_flip_h: 0.5
+schedule:
+  kind: progressive
+  min_strength: 0.0
+  max_strength: 1.0
+  warmup_frac: 0.1
+training:
+  epochs: 25
+  batch_size: 8
+  lr: 0.0003
+  image_size: 256

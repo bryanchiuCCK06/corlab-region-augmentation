@@ -1,0 +1,30 @@
+# C_foreground — intensity noise restricted to the foreground ROI.
+# IMPORTANT: the ROI is supplied at runtime and derived INDEPENDENTLY of the GT mask
+# (e.g. a coarse liver window / separate organ ROI). Spatial transforms remain paired
+# and whole-image; only intensity is region-restricted.
+name: C_foreground
+seed: 0
+region_mode: foreground
+
+intensity:
+  enabled: true
+  sigma: 25.0
+  match_energy: false   # per-pixel matching: correct for low-coverage foregrounds
+  dilation_px: 5
+spatial:
+  enabled: true
+  max_rotation_deg: 15.0
+  max_translate_frac: 0.06
+  scale_range: [0.9, 1.1]
+  p_flip_h: 0.5
+schedule:
+  # Progressive ramp is the proposed mitigation for boundary-leakage (see docs).
+  kind: progressive
+  min_strength: 0.0
+  max_strength: 1.0
+  warmup_frac: 0.1
+training:
+  epochs: 25
+  batch_size: 8
+  lr: 0.0003
+  image_size: 256

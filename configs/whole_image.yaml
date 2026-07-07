@@ -1,0 +1,26 @@
+# B_whole — augmentation across the entire image.
+# Spatial transforms are paired (image+mask) and always whole-image by construction.
+# Intensity noise covers the whole array (region_mode: whole).
+name: B_whole
+seed: 0
+region_mode: whole
+
+intensity:
+  enabled: true
+  sigma: 25.0          # HU; per-pixel
+  match_energy: false
+spatial:
+  enabled: true
+  max_rotation_deg: 15.0
+  max_translate_frac: 0.06
+  scale_range: [0.9, 1.1]
+  p_flip_h: 0.5
+  elastic_alpha: 0.0
+schedule:
+  kind: fixed
+  max_strength: 1.0
+training:
+  epochs: 25
+  batch_size: 8
+  lr: 0.0003
+  image_size: 256
