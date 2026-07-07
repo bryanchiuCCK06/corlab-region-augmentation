@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corlab-region-augmentation"
+version = "0.1.0"
+description = "Region-aware data augmentation for medical image segmentation ablations (CorLab, UPenn)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary — unpublished research (see README)" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# The torch/nnU-Net stack is only needed to actually train. The core augmentation
+# library, its tests, and the smoke pipeline run without it.
+train = [
+    "torch>=2.0",
+    "SimpleITK>=2.2",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["corlab_aug"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+# Notebooks are demonstration material with their own style conventions
+# (combined imports, inline semicolons); lint the library and tests instead.
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = [
+    "E741",  # ambiguous variable names (e.g. l) — acceptable in short math
+]
